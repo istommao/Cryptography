@@ -5,6 +5,7 @@ import path from 'path';
 // ───────────── Playground 侧边栏（按"从古到今"的学习顺序手工编排）─────────────
 // 写的是 src/playground 下的 Markdown 路径（不带 .md）；文件不存在时自动跳过
 const playgroundMenu: { title: string; children: string[] }[] = [
+  { title: '开始', children: ['index'] },
   {
     title: '古典密码',
     children: [
