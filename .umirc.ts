@@ -130,6 +130,11 @@ export default defineConfig({
     baidu: 'bd4f0366bf16042bba6c02072ead174d',
   },
   exportStatic: {},
+  // 线上托管（Netlify）会把路径统一转成小写：/zh-CN/... 变成 /zh-cn/...，
+  // dumi 按大小写识别语言前缀，于是中文页的侧边栏和导航会失效。应用启动前先改回来。
+  headScripts: [
+    `(function(){var p=location.pathname;if(/^\\/zh-cn(\\/|$)/.test(p)){history.replaceState(null,'','/zh-CN'+p.slice(6)+location.search+location.hash)}})();`,
+  ],
   // 站内算法库大量使用 BigInt（含 BigInt ** BigInt），不能再被降级成 Math.pow；
   // 目标浏览器与 BigInt 的最低支持版本对齐（node_modules 的编译目标见 package.json 的 browserslist）
   targets: { chrome: 67, firefox: 68, safari: 14, edge: 79, ios: 14 },
