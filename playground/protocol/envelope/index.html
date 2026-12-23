@@ -19,6 +19,18 @@
       //! umi version: 3.5.43
     </script>
     <script>
+      (function () {
+        var p = location.pathname;
+        if (/^\/zh-cn(\/|$)/.test(p)) {
+          history.replaceState(
+            null,
+            "",
+            "/zh-CN" + p.slice(6) + location.search + location.hash
+          );
+        }
+      })();
+    </script>
+    <script>
       !(function () {
         var e =
             navigator.cookieEnabled && void 0 !== window.localStorage
@@ -48,6 +60,6 @@
   <body>
     <div id="root"></div>
 
-    <script src="/umi.3042fd97.js"></script>
+    <script src="/umi.a27898b0.js"></script>
   </body>
 </html>
