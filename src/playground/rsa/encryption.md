@@ -1,11 +1,26 @@
 ---
 group:
   title: RSA
-title: Encryption and decryption
+title: RSA-OAEP 加解密
 order: 2
 ---
 
-## RSA Encryption Playground
+# RSA-OAEP 加解密
+
+> 用**对方的公钥**加密，只有对方的私钥能解开。本页演示使用的是带随机填充的 RSA-OAEP —— 目前唯一推荐的 RSA 加密方式。
+
+<Status level="ok">RSA 加密请只用 OAEP；老旧的 PKCS#1 v1.5 加密填充有 Bleichenbacher 攻击，应当淘汰。</Status>
+
+<Fig name="pubkey/rsa-oaep"></Fig>
+
+## 要点
+
+- **加密用公钥，解密用私钥** —— 和签名正好相反
+- OAEP 每次都混入随机数：同一明文加密两次，密文完全不同
+- 能加密的数据很短：2048 位密钥 + SHA-256 最多 190 字节
+- 所以实际只用它加密一把对称密钥，见 [混合加密](/playground/protocol/envelope)
+
+## 在线演示
 
 ```tsx
 import React from 'react';
@@ -14,7 +29,7 @@ import { RsaEncryptionApp } from 'cryptography';
 export default () => <RsaEncryptionApp />;
 ```
 
-## RSA Encryption Code Example
+## JavaScript 代码示例（WebCrypto）
 
 ```ts
 const stringToArrayBuffer = (str: string) => {
@@ -126,7 +141,7 @@ const getRsaEncryptData = async (
 };
 ```
 
-### Encryption
+### 加密
 
 ```ts
 let plainText = 'hello RSA';
@@ -141,7 +156,7 @@ let result = await getRsaEncryptData(
 const b64str = Uint8ToBase64String(new Uint8Array(result));
 ```
 
-### Decryption
+### 解密
 
 ```ts
 let byteData = Base64StringToUint8(encryptData);
@@ -154,3 +169,5 @@ try {
   console.error('Decrypt error: ' + error);
 }
 ```
+
+👉 下一步：把 RSA 反过来用 —— [RSA-PSS 签名](/playground/rsa/sign)。

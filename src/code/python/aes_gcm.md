@@ -3,10 +3,19 @@ group:
   title: Python
   order: 0
 order: 3
-title: AES GCM
+title: AES-GCM（底层接口）
+nav:
+  title: Code
+  order: 3
 ---
 
-# AES python
+# AES-GCM（Python，底层接口）
+
+> 下面是用 `Cipher` 底层接口手工拼接"密文 + 标签"的写法。新代码更推荐 [高层 AEAD 接口](/code/python/aead)。
+
+<Alert type="warning">
+GCM 的 IV（nonce）在同一把密钥下<strong>绝不能重复</strong>：每条消息都要换一个新的随机 12 字节 IV，并随密文一起保存或传输。不要像"一个对象固定一个 IV"那样长期复用。
+</Alert>
 
 ```bash
 pip install cryptography

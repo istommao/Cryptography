@@ -30,11 +30,21 @@
       "prettier --parser=typescript --write"
     ]
   },
+  "browserslist": [
+    "chrome >= 67",
+    "firefox >= 68",
+    "safari >= 14",
+    "edge >= 79",
+    "ios >= 14"
+  ],
   "dependencies": {
+    "@noble/ciphers": "^1.3.0",
     "@noble/ed25519": "^1.7.1",
     "@noble/hashes": "^1.2.0",
+    "@noble/post-quantum": "^0.4.1",
     "@noble/secp256k1": "^1.7.1",
     "antd": "^4.23.6",
+    "bcryptjs": "^2.4.3",
     "crypto-js": "^4.1.1",
     "gm-crypto": "^0.1.8",
     "js-crypto-hkdf": "^1.0.4",

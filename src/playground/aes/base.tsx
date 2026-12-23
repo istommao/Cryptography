@@ -46,7 +46,7 @@ const AESApp = () => {
 
   return (
     <div>
-      <h2>Generate key pair</h2>
+      <h2>Generate key</h2>
       <Paragraph>
         <Radio.Group value={AesName} onChange={(e) => setAesName(e.target.value)}>
           <Radio.Button value="AES-GCM" checked={true}>

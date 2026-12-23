@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { Button, Input, Radio, Typography } from 'antd';
+import { Button, Input, Radio, Typography, message } from 'antd';
 
 import { AesDecrypt, AesEncrypt, GenerateAESKey } from './key';
 import { ByteArrayToHexString, HexStringToUint8Array } from '../ed25519/key';
@@ -23,53 +23,19 @@ const AesEncryptionApp = () => {
 
   const [keySize, setKeySize] = useState('256');
   const [AesName, setAesName] = useState('AES-GCM');
+  // 当前密钥文本框里的编码：hex 或 base64
+  const [keyEncoding, setKeyEncoding] = useState('hex');
+
+  const parseKey = () =>
+    keyEncoding === 'base64'
+      ? Base64StringToUint8(AESKey.trim())
+      : HexStringToUint8Array(AESKey.trim());
 
   const clickGenerateBase64KeyButton = async () => {
     const exportType = 'base64';
     await clickGenerateKeyButton(exportType);
 
     UpdateHexIV();
-
-    // // test
-    // let inputData = new TextEncoder().encode("hello")
-    // let key = Base64StringToUint8("Sv5ZTZ1dXfP5RlFkBwuph+vUASGLoNwERwt4CIn8Qps=")
-    // let iv = Base64StringToUint8("Sv5ZTZ1dXfP5RlFk")
-    // let byteData = await AesEncrypt("AES-GCM", key, 256, iv, inputData);
-
-    let bytex = Base64StringToUint8(
-      'B+cKT7G0zVZYzTAwIkCB5pRljRGkLJMJdiTreCFinEFmFO2tuBjCyoe727C8AsfItwMfuULr2CrzY21hHeYcafdomXcR5jhLJeNvnf9MIuCeEv7CWyCpEfj+OL+nbuzoZK5t3R/n2ZH2/Od1awXKORw9/8gzKiKFwTJM7iHi+1uNVCXi5TPfIB/fQ+0OFrXYxerex7L5WkuF+gG4cJ2SapQqbPOfz+qla258IckTfbm9f6dll4TNR+bXurxyD/U=',
-    );
-
-    let de = await aesGCMDecrypt(
-      'KW9Ni2erBboTKeDg05PdkIYJLIpGlLErVeNP9XrRhcc=',
-      'KW9Ni2erBboTKeDg',
-      bytex,
-    );
-    console.log('===', JSON.parse(new TextDecoder().decode(new Uint8Array(de))));
-
-    // let key = Base64StringToUint8("KW9Ni2erBboTKeDg05PdkIYJLIpGlLErVeNP9XrRhcc=")
-    // let iv = Base64StringToUint8("KW9Ni2erBboTKeDg")
-
-    // let inputData = bytex
-
-    // let result2 = await AesEncrypt("AES-GCM", key, 256, iv, new Uint8Array(de));
-    // console.log("result2", Uint8ToBase64String(new Uint8Array(result2)))
-
-    // console.log("de===: ", JSON.parse(new TextDecoder().decode(de)))
-
-    // let result = Uint8ToBase64String(new Uint8Array(byteData));
-    // console.log("result:", result)
-
-    // // let decode_data = await aesGCMDecrypt(key, iv, Base64StringToUint8(base64_str))
-    // // let plain_text = new TextDecoder().decode(decode_data)
-    // // console.log(plain_text)
-
-    // let de = await aesGCMDecrypt("Sv5ZTZ1dXfP5RlFkBwuph+vUASGLoNwERwt4CIn8Qps=", "Sv5ZTZ1dXfP5RlFk", new Uint8Array(byteData))
-    // console.log("de: ", new TextDecoder().decode(de))
-
-    // let result2 = await  aesGCMEncrypt("Sv5ZTZ1dXfP5RlFkBwuph+vUASGLoNwERwt4CIn8Qps=", "Sv5ZTZ1dXfP5RlFk", inputData);
-    // console.log("result2:", Uint8ToBase64String(new Uint8Array(result2)))
-    // console.log("result2:", btoa(new Uint8Array(result2)))
   };
 
   const clickGenerateHexKeyButton = async () => {
@@ -82,7 +48,7 @@ const AesEncryptionApp = () => {
   const generateAesIVHex = (keySize: number) => {
     const iv = crypto.getRandomValues(new Uint8Array(keySize));
     const ivHex = Array.from(iv)
-      .map((b) => ('00' + b.toString(keySize)).slice(-2))
+      .map((b) => ('00' + b.toString(16)).slice(-2))
       .join(''); // iv as hex string
     return ivHex;
   };
@@ -111,42 +77,56 @@ const AesEncryptionApp = () => {
     }
   });
 
+  // 切换模式后 IV 长度不同（GCM 12 字节，CBC / CTR 16 字节），需要重新生成
+  useEffect(() => {
+    UpdateHexIV();
+  }, [AesName]);
+
   const clickGenerateKeyButton = async (exportType: string) => {
     const key = await GenerateAESKey(AesName, parseInt(keySize), exportType);
     setAESKey(key);
+    setKeyEncoding(exportType);
   };
 
   const clickAesEncryptButton = async () => {
-    let inputData = new TextEncoder().encode(plainText);
-    let key = HexStringToUint8Array(AESKey);
+    try {
+      let inputData = new TextEncoder().encode(plainText);
+      let key = parseKey();
 
-    let iv = HexStringToUint8Array(AesIVHex);
-    let byteData = await AesEncrypt(AesName, key, parseInt(keySize), iv, inputData);
-    // let result = ByteArrayToHexString(new Uint8Array(byteData));
+      let iv = HexStringToUint8Array(AesIVHex.trim());
+      let byteData = await AesEncrypt(AesName, key, parseInt(keySize), iv, inputData);
 
-    let result = Uint8ToBase64String(new Uint8Array(byteData));
+      let result = Uint8ToBase64String(new Uint8Array(byteData));
 
-    setEncodeData(result);
+      setEncodeData(result);
+    } catch (e) {
+      message.error('Encrypt failed: check key / IV length');
+    }
   };
 
   const clickAesDecryptButton = async () => {
-    let inputData = HexStringToUint8Array(encodeData);
-    let key = HexStringToUint8Array(AESKey);
+    try {
+      // 密文框里是 base64（与加密输出一致）
+      let inputData = Base64StringToUint8(encodeData.trim());
+      let key = parseKey();
 
-    let iv = HexStringToUint8Array(AesIVHex);
-    let byteData = await AesDecrypt(AesName, key, parseInt(keySize), iv, inputData);
+      let iv = HexStringToUint8Array(AesIVHex.trim());
+      let byteData = await AesDecrypt(AesName, key, parseInt(keySize), iv, inputData);
 
-    let text = new TextDecoder().decode(byteData);
-    setPlainText(text);
+      let text = new TextDecoder().decode(byteData);
+      setPlainText(text);
+    } catch (e) {
+      message.error('Decrypt failed: wrong key / IV, or the ciphertext was modified');
+    }
   };
 
   return (
     <div>
       <Paragraph>
         <Text>Key:</Text>
-        <TextArea showCount value={AESKey} />
-        <Text>IV:</Text>
-        <TextArea showCount value={AesIVHex} />
+        <TextArea showCount value={AESKey} onChange={(e) => setAESKey(e.target.value)} />
+        <Text>IV (hex):</Text>
+        <TextArea showCount value={AesIVHex} onChange={(e) => setAesIVHex(e.target.value)} />
       </Paragraph>
       <Paragraph>
         <Radio.Group value={AesName} onChange={(e) => setAesName(e.target.value)}>
@@ -195,7 +175,12 @@ const AesEncryptionApp = () => {
         </Button>
       </Paragraph>
       <Paragraph>
-        <TextArea showCount value={encodeData} placeholder="encode data" />
+        <TextArea
+          showCount
+          value={encodeData}
+          placeholder="Ciphertext (base64)"
+          onChange={(e) => setEncodeData(e.target.value)}
+        />
       </Paragraph>
     </div>
   );

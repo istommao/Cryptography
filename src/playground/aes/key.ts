@@ -33,12 +33,12 @@ const importSecretKey = async (rawKey: any, aesName: string) => {
   return await window.crypto.subtle.importKey('raw', rawKey, aesName, true, ['encrypt', 'decrypt']);
 };
 
+// AES-CTR 的参数是 counter + 计数器位数（不是 iv），GCM / CBC 用 iv
+const aesParams = (aesName: string, iv: any) =>
+  aesName === 'AES-CTR' ? { name: aesName, counter: iv, length: 64 } : { name: aesName, iv: iv };
+
 const AesEncrypt = async (aesName: string, keyStr: any, keySize: number, iv: any, encoded: any) => {
-  const alg = {
-    name: aesName,
-    iv: iv,
-    length: keySize,
-  };
+  const alg = aesParams(aesName, iv);
 
   let key = await importSecretKey(keyStr, aesName);
 
@@ -48,11 +48,7 @@ const AesEncrypt = async (aesName: string, keyStr: any, keySize: number, iv: any
 };
 
 const AesDecrypt = async (aesName: string, keyStr: any, keySize: number, iv: any, encoded: any) => {
-  const alg = {
-    name: aesName,
-    iv: iv,
-    length: keySize,
-  };
+  const alg = aesParams(aesName, iv);
 
   let key = await importSecretKey(keyStr, aesName);
 

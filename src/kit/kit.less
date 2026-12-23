@@ -1,0 +1,756 @@
+// Crypto Kit —— 图解与在线工具的统一样式（亮/暗双主题）
+:root {
+  --ck-bg: #ffffff;
+  --ck-panel: #f7f8fa;
+  --ck-border: #e3e6ec;
+  --ck-text: #2b3245;
+  --ck-muted: #7a8194;
+  --ck-line: #8a93a8;
+  --ck-primary: #4569d4;
+  --ck-primary-soft: #e8eeff;
+
+  --ck-plain-f: #f7f8fa;
+  --ck-plain-s: #c9ced9;
+  --ck-plain-c: #2b3245;
+  --ck-data-f: #e8f0ff;
+  --ck-data-s: #6b93e8;
+  --ck-data-c: #1f3f8f;
+  --ck-cipher-f: #f1eaff;
+  --ck-cipher-s: #9a7be0;
+  --ck-cipher-c: #4b2a99;
+  --ck-key-f: #fff4d6;
+  --ck-key-s: #e0a82e;
+  --ck-key-c: #7a5200;
+  --ck-secret-f: #ffe8e6;
+  --ck-secret-s: #e0685c;
+  --ck-secret-c: #8f231a;
+  --ck-public-f: #e3f6ea;
+  --ck-public-s: #4fae72;
+  --ck-public-c: #1b6337;
+  --ck-hash-f: #dff5f5;
+  --ck-hash-s: #3fa7a7;
+  --ck-hash-c: #155e5e;
+  --ck-muted-f: #f3f4f6;
+  --ck-muted-s: #d5d8df;
+  --ck-muted-c: #7a8194;
+  --ck-primary-f: #4569d4;
+  --ck-primary-s: #4569d4;
+  --ck-primary-c: #ffffff;
+}
+
+[data-prefers-color='dark'] {
+  --ck-bg: #1b1c1f;
+  --ck-panel: #222327;
+  --ck-border: #3a3c42;
+  --ck-text: rgba(255, 255, 255, 0.88);
+  --ck-muted: rgba(255, 255, 255, 0.55);
+  --ck-line: #8d93a3;
+  --ck-primary: #7395f7;
+  --ck-primary-soft: rgba(115, 149, 247, 0.16);
+
+  --ck-plain-f: #26282d;
+  --ck-plain-s: #565a66;
+  --ck-plain-c: rgba(255, 255, 255, 0.88);
+  --ck-data-f: rgba(88, 140, 255, 0.16);
+  --ck-data-s: #5b8bf0;
+  --ck-data-c: #b9d0ff;
+  --ck-cipher-f: rgba(160, 120, 255, 0.16);
+  --ck-cipher-s: #9c7cf0;
+  --ck-cipher-c: #d5c4ff;
+  --ck-key-f: rgba(240, 180, 40, 0.16);
+  --ck-key-s: #d9a531;
+  --ck-key-c: #ffdf8f;
+  --ck-secret-f: rgba(240, 100, 90, 0.16);
+  --ck-secret-s: #e06a5e;
+  --ck-secret-c: #ffc0b9;
+  --ck-public-f: rgba(80, 190, 120, 0.16);
+  --ck-public-s: #55b97a;
+  --ck-public-c: #b4ecc8;
+  --ck-hash-f: rgba(60, 190, 190, 0.16);
+  --ck-hash-s: #45b3b3;
+  --ck-hash-c: #a8ecec;
+  --ck-muted-f: #222327;
+  --ck-muted-s: #45474e;
+  --ck-muted-c: rgba(255, 255, 255, 0.5);
+  --ck-primary-f: #5b7fe6;
+  --ck-primary-s: #5b7fe6;
+  --ck-primary-c: #ffffff;
+}
+
+.ck-tones() {
+  &.ck-t-plain {
+    --f: var(--ck-plain-f);
+    --s: var(--ck-plain-s);
+    --c: var(--ck-plain-c);
+  }
+  &.ck-t-data {
+    --f: var(--ck-data-f);
+    --s: var(--ck-data-s);
+    --c: var(--ck-data-c);
+  }
+  &.ck-t-cipher {
+    --f: var(--ck-cipher-f);
+    --s: var(--ck-cipher-s);
+    --c: var(--ck-cipher-c);
+  }
+  &.ck-t-key {
+    --f: var(--ck-key-f);
+    --s: var(--ck-key-s);
+    --c: var(--ck-key-c);
+  }
+  &.ck-t-secret {
+    --f: var(--ck-secret-f);
+    --s: var(--ck-secret-s);
+    --c: var(--ck-secret-c);
+  }
+  &.ck-t-public {
+    --f: var(--ck-public-f);
+    --s: var(--ck-public-s);
+    --c: var(--ck-public-c);
+  }
+  &.ck-t-hash {
+    --f: var(--ck-hash-f);
+    --s: var(--ck-hash-s);
+    --c: var(--ck-hash-c);
+  }
+  &.ck-t-muted {
+    --f: var(--ck-muted-f);
+    --s: var(--ck-muted-s);
+    --c: var(--ck-muted-c);
+  }
+  &.ck-t-primary {
+    --f: var(--ck-primary-f);
+    --s: var(--ck-primary-s);
+    --c: var(--ck-primary-c);
+  }
+}
+
+.ck-mono {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+// ───────────── 图解 Figure ─────────────
+.ck-fig {
+  margin: 20px 0 28px;
+  padding: 14px 8px 12px;
+  overflow-x: auto;
+  text-align: center;
+  background: var(--ck-bg);
+  border: 1px solid var(--ck-border);
+  border-radius: 12px;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+      'Microsoft YaHei', sans-serif;
+  }
+
+  figcaption {
+    margin-top: 10px;
+    color: var(--ck-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .ck-g {
+    .ck-tones();
+    --f: var(--ck-plain-f);
+    --s: var(--ck-plain-s);
+    --c: var(--ck-plain-c);
+  }
+
+  .ck-box rect,
+  .ck-box circle,
+  .ck-box ellipse,
+  .ck-shape {
+    fill: var(--f);
+    stroke: var(--s);
+    stroke-width: 1.5;
+  }
+  .ck-dashed rect,
+  .ck-dashed circle,
+  .ck-dashed path,
+  .ck-dashed line {
+    stroke-dasharray: 5 4;
+  }
+  .ck-box-title {
+    font-weight: 600;
+    font-size: 15px;
+    fill: var(--c);
+  }
+  .ck-box-sub {
+    font-size: 12.5px;
+    opacity: 0.78;
+    fill: var(--c);
+  }
+  .ck-txt {
+    font-size: 13.5px;
+    fill: var(--ck-text);
+    &.ck-toned {
+      fill: var(--c);
+    }
+    &.ck-is-muted {
+      fill: var(--ck-muted);
+    }
+    &.ck-bold {
+      font-weight: 600;
+    }
+  }
+  .ck-arrow {
+    --s: var(--ck-line);
+    path,
+    line {
+      fill: none;
+      stroke: var(--s);
+      stroke-width: 1.6;
+    }
+    polygon {
+      fill: var(--s);
+      stroke: none;
+    }
+    text {
+      font-size: 12.5px;
+      fill: var(--ck-muted);
+    }
+    &.ck-toned text {
+      fill: var(--c);
+    }
+    .ck-arrow-label-bg {
+      fill: var(--ck-bg);
+      stroke: none;
+    }
+  }
+  .ck-stroke {
+    fill: none;
+    stroke: var(--s, var(--ck-line));
+    stroke-width: 1.6;
+  }
+  .ck-fill {
+    fill: var(--f);
+  }
+  .ck-fill-s {
+    fill: var(--s);
+  }
+  .ck-fill-text {
+    fill: var(--ck-text);
+  }
+  .ck-fill-muted {
+    fill: var(--ck-muted);
+  }
+  .ck-fill-bg {
+    fill: var(--ck-bg);
+  }
+  .ck-fill-panel {
+    fill: var(--ck-panel);
+  }
+  .ck-stroke-border {
+    stroke: var(--ck-border);
+  }
+  .ck-stroke-line {
+    stroke: var(--ck-line);
+  }
+  .ck-stroke-text {
+    stroke: var(--ck-text);
+  }
+}
+
+// ───────────── 在线工具 Panel ─────────────
+.ck-panel {
+  margin: 20px 0 28px;
+  overflow: hidden;
+  color: var(--ck-text);
+  font-size: 14px;
+  background: var(--ck-bg);
+  border: 1px solid var(--ck-border);
+  border-radius: 12px;
+
+  &-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: baseline;
+    padding: 10px 16px;
+    font-weight: 600;
+    background: var(--ck-panel);
+    border-bottom: 1px solid var(--ck-border);
+    small {
+      color: var(--ck-muted);
+      font-weight: 400;
+      font-size: 12.5px;
+    }
+  }
+  &-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+}
+
+.ck-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  &-label {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    justify-content: space-between;
+    color: var(--ck-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    small {
+      font-weight: 400;
+    }
+  }
+  &.ck-inline {
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+  }
+}
+
+.ck-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: flex-end;
+  > .ck-field {
+    flex: 1 1 200px;
+  }
+  > .ck-field.ck-inline {
+    flex: 0 1 auto;
+  }
+  &.ck-center {
+    align-items: center;
+  }
+  &.ck-top {
+    align-items: flex-start;
+  }
+}
+
+.ck-cols {
+  display: grid;
+  gap: 14px;
+}
+.ck-col {
+  .ck-tones();
+  --f: var(--ck-panel);
+  --s: var(--ck-border);
+  --c: var(--ck-text);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--ck-bg);
+  border: 1px solid var(--s);
+  border-radius: 10px;
+
+  &-title {
+    color: var(--c);
+    font-weight: 600;
+  }
+}
+.ck-kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  dt {
+    color: var(--ck-muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--ck-text);
+    word-break: break-all;
+  }
+}
+
+.ck-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 10px;
+  color: var(--ck-text);
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--ck-bg);
+  border: 1px solid var(--ck-border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  resize: vertical;
+
+  &:focus {
+    border-color: var(--ck-primary);
+    box-shadow: 0 0 0 3px var(--ck-primary-soft);
+  }
+  &::placeholder {
+    color: var(--ck-muted);
+    opacity: 0.7;
+  }
+  &.ck-num {
+    width: 110px;
+  }
+}
+
+.ck-range {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  input[type='range'] {
+    flex: 1;
+    min-width: 120px;
+    accent-color: var(--ck-primary);
+  }
+  output {
+    min-width: 2.5em;
+    color: var(--ck-primary);
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.ck-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  background: var(--ck-panel);
+  border: 1px solid var(--ck-border);
+  border-radius: 9px;
+  button {
+    padding: 4px 12px;
+    color: var(--ck-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    &:hover {
+      color: var(--ck-text);
+    }
+    &.ck-on {
+      color: var(--ck-primary);
+      font-weight: 600;
+      background: var(--ck-bg);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+  }
+}
+
+.ck-btn {
+  padding: 6px 16px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+  background: var(--ck-primary);
+  border: 1px solid var(--ck-primary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  &:hover {
+    opacity: 0.88;
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  &.ck-ghost {
+    color: var(--ck-primary);
+    background: transparent;
+  }
+}
+
+.ck-out {
+  .ck-tones();
+  --f: var(--ck-panel);
+  --s: var(--ck-border);
+  --c: var(--ck-text);
+  position: relative;
+  box-sizing: border-box;
+  min-height: 36px;
+  max-height: 220px;
+  padding: 7px 44px 7px 10px;
+  overflow: auto;
+  color: var(--c);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: var(--f);
+  border: 1px solid var(--s);
+  border-radius: 8px;
+
+  &.ck-empty {
+    color: var(--ck-muted);
+  }
+
+  .ck-copy {
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    padding: 2px 6px;
+    color: var(--ck-muted);
+    font-size: 12px;
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+    &:hover {
+      color: var(--ck-primary);
+      background: var(--ck-primary-soft);
+    }
+  }
+}
+
+.ck-note {
+  color: var(--ck-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.ck-err {
+  padding: 6px 10px;
+  color: var(--ck-secret-c);
+  font-size: 13px;
+  background: var(--ck-secret-f);
+  border: 1px solid var(--ck-secret-s);
+  border-radius: 8px;
+}
+.ck-tag {
+  .ck-tones();
+  --f: var(--ck-plain-f);
+  --s: var(--ck-plain-s);
+  --c: var(--ck-plain-c);
+  display: inline-block;
+  padding: 1px 8px;
+  color: var(--c);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+  background: var(--f);
+  border: 1px solid var(--s);
+  border-radius: 999px;
+}
+
+// ───────────── 状态条 Status ─────────────
+.ck-status {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 16px 0 20px;
+  padding: 9px 14px;
+  color: var(--c);
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--f);
+  border: 1px solid var(--s);
+  border-radius: 10px;
+
+  b {
+    white-space: nowrap;
+  }
+  span {
+    opacity: 0.92;
+  }
+
+  &.ck-ok {
+    --f: var(--ck-public-f);
+    --s: var(--ck-public-s);
+    --c: var(--ck-public-c);
+  }
+  &.ck-warn {
+    --f: var(--ck-key-f);
+    --s: var(--ck-key-s);
+    --c: var(--ck-key-c);
+  }
+  &.ck-bad {
+    --f: var(--ck-secret-f);
+    --s: var(--ck-secret-s);
+    --c: var(--ck-secret-c);
+  }
+  &.ck-info {
+    --f: var(--ck-data-f);
+    --s: var(--ck-data-s);
+    --c: var(--ck-data-c);
+  }
+  &.ck-new {
+    --f: var(--ck-cipher-f);
+    --s: var(--ck-cipher-s);
+    --c: var(--ck-cipher-c);
+  }
+}
+
+// ───────────── 卡片 Cards ─────────────
+.ck-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+.ck-card {
+  .ck-tones();
+  --f: var(--ck-bg);
+  --s: var(--ck-border);
+  --c: var(--ck-text);
+  display: block;
+  padding: 12px 14px;
+  color: var(--c) !important;
+  text-decoration: none !important;
+  background: var(--f);
+  border: 1px solid var(--s);
+  border-radius: 10px;
+  transition: transform 0.12s, box-shadow 0.12s;
+
+  &-icon {
+    margin-bottom: 6px;
+    font-size: 20px;
+    line-height: 1;
+  }
+  &-title {
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+  &-desc {
+    margin-top: 2px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    opacity: 0.8;
+  }
+
+  a&:hover {
+    box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.25);
+    transform: translateY(-2px);
+  }
+}
+
+.ck-loading {
+  height: 120px;
+  margin: 20px 0;
+  background: var(--ck-panel);
+  border: 1px dashed var(--ck-border);
+  border-radius: 12px;
+}
+
+// ───────────── 指南：标签组 / 红绿灯 / 时间线 / 选型 ─────────────
+.ck-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ck-traffic {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 20px 0 28px;
+  .ck-col {
+    background: var(--f);
+    border-color: var(--s);
+  }
+}
+.ck-chooser-line {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  > b {
+    flex: 0 0 5.2em;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+}
+.ck-timeline-wrap {
+  margin: 20px 0 28px;
+  color: var(--ck-text);
+  font-size: 14px;
+}
+ol.ck-timeline {
+  margin: 18px 0 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+
+  > li {
+    .ck-tones();
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.6em 18px 1fr;
+    gap: 0 10px;
+    margin: 0 !important;
+    padding: 0 0 16px;
+    line-height: 1.55;
+    list-style: none !important;
+
+    // 竖线
+    &::before {
+      position: absolute;
+      top: 16px;
+      bottom: -4px;
+      left: calc(6.6em + 10px + 8px);
+      width: 2px;
+      background: var(--ck-border);
+      content: '';
+    }
+    &:last-child::before {
+      display: none;
+    }
+  }
+  .ck-tl-year {
+    padding-top: 1px;
+    color: var(--c);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .ck-tl-dot {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    margin: 5px 3px 0;
+    background: var(--f);
+    border: 2px solid var(--s);
+    border-radius: 50%;
+  }
+  .ck-tl-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    b,
+    a {
+      font-weight: 600;
+    }
+    small {
+      color: var(--ck-muted);
+      font-size: 13px;
+    }
+  }
+}
+
+// 组件内的链接统一用站点主色（antd 的全局 a 颜色偏亮）
+.ck-panel,
+.ck-timeline,
+.ck-note,
+.ck-fig figcaption {
+  a {
+    color: var(--ck-primary);
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+}
